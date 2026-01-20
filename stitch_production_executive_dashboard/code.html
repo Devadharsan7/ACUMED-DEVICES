@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Machine Capacity Master</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1e40af", // Professional corporate blue
+                        "primary-light": "#eff6ff",
+                        "background-main": "#f8fafc",
+                        "surface": "#ffffff",
+                        "border-subtle": "#e2e8f0",
+                        "text-main": "#1e293b",
+                        "text-muted": "#64748b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-background-main text-text-main min-h-screen">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-border-subtle px-10 py-3 bg-white sticky top-0 z-50 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">precision_manufacturing</span>
+</div>
+<h2 class="text-text-main text-lg font-bold leading-tight tracking-tight font-display">Machine Capacity Master</h2>
+</div>
+<label class="flex flex-col min-w-64 h-10">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-text-muted flex border-y border-l border-border-subtle bg-slate-50 items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-main focus:outline-0 focus:ring-2 focus:ring-primary/20 border-border-subtle bg-slate-50 h-full placeholder:text-text-muted px-4 pl-2 text-sm font-normal" placeholder="Search machines or lines..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="flex items-center gap-6">
+<a class="text-text-muted hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-semibold border-b-2 border-primary py-4" href="#">Capacity Planning</a>
+<a class="text-text-muted hover:text-primary text-sm font-medium transition-colors" href="#">Line Config</a>
+<a class="text-text-muted hover:text-primary text-sm font-medium transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 border border-border-subtle bg-white text-text-muted hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 border border-border-subtle" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvB2XZr8wnMjt7zPQgiA8zrvIoZbqBhAqYDgNSLyNwf_Ys84EWw4sx3fTx1gQHRXCTyCYbGXmGxRYQNcxgfzGuopxtlFKXISmhu-zSUMg__s_VxArOw-fMANGIpj5jVO6_N7lh26rVKB3_-16xgd3RtbH5Ck7wlS2-S07cpBLdC-bvxYe70c4yR9RFlIa8fVK2FMfYXE71iYx61WQghRQ3KWm6_GMuiPOLgDD9X3f5fdy9om6coEu1DCd8Af1mIGa8-UC7aM1C-s0");'></div>
+</div>
+</header>
+<main class="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
+<div class="flex flex-wrap gap-4 mb-6">
+<div class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl p-6 border border-border-subtle bg-white shadow-sm">
+<p class="text-text-muted text-sm font-medium uppercase tracking-wider">Total Plant Capacity</p>
+<p class="text-text-main text-2xl font-bold leading-tight">850,000 units</p>
+<div class="flex items-center gap-1 text-emerald-600 text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+2.5%</span>
+</div>
+</div>
+<div class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl p-6 border border-border-subtle bg-white shadow-sm">
+<p class="text-text-muted text-sm font-medium uppercase tracking-wider">Avg. Plant Utilization</p>
+<p class="text-text-main text-2xl font-bold leading-tight">78.4%</p>
+<div class="flex items-center gap-1 text-orange-600 text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span>-1.2%</span>
+</div>
+</div>
+<div class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl p-6 border border-border-subtle bg-white shadow-sm">
+<p class="text-text-muted text-sm font-medium uppercase tracking-wider">Overloaded Lines</p>
+<p class="text-text-main text-2xl font-bold leading-tight">12</p>
+<div class="flex items-center gap-1 text-emerald-600 text-sm font-semibold">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>4 resolved</span>
+</div>
+</div>
+<div class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl p-6 border border-border-subtle bg-white shadow-sm">
+<p class="text-text-muted text-sm font-medium uppercase tracking-wider">Active Line Count</p>
+<p class="text-text-main text-2xl font-bold leading-tight">42 / 45</p>
+<div class="flex items-center gap-1 text-text-muted text-sm font-semibold">
+<span>Operational Excellence</span>
+</div>
+</div>
+</div>
+<div class="bg-white border border-border-subtle rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="border-b border-border-subtle">
+<div class="flex items-center justify-between px-6 py-4">
+<h2 class="text-text-main text-lg font-bold font-display">Capacity Master Data</h2>
+<div class="flex items-center gap-3">
+<div class="flex border border-border-subtle rounded-lg overflow-hidden">
+<button class="px-4 py-1.5 text-xs font-bold bg-primary text-white">Grid View</button>
+<button class="px-4 py-1.5 text-xs font-bold text-text-muted hover:bg-slate-50">Timeline</button>
+</div>
+<div class="w-px h-6 bg-border-subtle"></div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-md hover:bg-blue-800 transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Bulk Update</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 px-6 pb-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-text-main text-xs font-semibold cursor-pointer hover:bg-slate-200 transition-colors border border-border-subtle">
+<span>Shop Floor: Alpha</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-text-main text-xs font-semibold cursor-pointer hover:bg-slate-200 transition-colors border border-border-subtle">
+<span>Dept: Assembly</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-text-main text-xs font-semibold cursor-pointer hover:bg-slate-200 transition-colors border border-border-subtle">
+<span>Load: High</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="w-px h-4 bg-border-subtle mx-1"></div>
+<button class="p-1.5 text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-1.5 text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse min-w-[1200px]">
+<thead>
+<tr class="bg-slate-50/80 border-b border-border-subtle">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">Machine / Line ID</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">Daily Capacity</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted text-center">Shift A</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted text-center">Shift B</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted text-center">Shift C</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">Monthly Target</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted">Utilization</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-text-muted text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main">CNC-MAX-001</span>
+<span class="text-xs text-text-muted">Machining • Floor A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">2,400</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted group-hover:text-primary cursor-pointer">edit</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center text-sm text-text-main">800</td>
+<td class="px-6 py-4 text-center text-sm text-primary font-bold border-x border-slate-100 bg-primary-light/30">850</td>
+<td class="px-6 py-4 text-center text-sm text-text-main">750</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-text-main">72,000 units</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1.5 w-32">
+<div class="flex justify-between text-[10px] font-bold text-text-muted">
+<span>92%</span>
+<span class="text-orange-600">HIGH LOAD</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-orange-500 h-full w-[92%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main">ASM-LINE-B</span>
+<span class="text-xs text-text-muted">Assembly • Floor B</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">1,200</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted group-hover:text-primary cursor-pointer">edit</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center text-sm text-text-main">400</td>
+<td class="px-6 py-4 text-center text-sm text-text-main">400</td>
+<td class="px-6 py-4 text-center text-sm text-text-main">400</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-text-main">36,000 units</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1.5 w-32">
+<div class="flex justify-between text-[10px] font-bold text-text-muted">
+<span>65%</span>
+<span class="text-emerald-600">OPTIMAL</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="bg-blue-50/50 border-l-4 border-l-primary">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main">LATH-04-V</span>
+<span class="text-xs text-text-muted">Metal Shop • Floor A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-amber-50 text-amber-700 border border-amber-200">
+                                    Maintenance
+                                </span>
+</td>
+<td class="px-6 py-4">
+<input class="w-20 bg-white border-primary ring-2 ring-primary/10 rounded px-2 py-1 text-sm font-bold text-text-main focus:ring-primary/20 outline-none" type="text" value="950"/>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-16 bg-white border-border-subtle rounded px-2 py-1 text-sm text-text-main focus:ring-2 focus:ring-primary/20 outline-none" type="text" value="300"/>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-16 bg-white border-border-subtle rounded px-2 py-1 text-sm text-text-main focus:ring-2 focus:ring-primary/20 outline-none" type="text" value="350"/>
+</td>
+<td class="px-6 py-4 text-center">
+<input class="w-16 bg-white border-border-subtle rounded px-2 py-1 text-sm text-text-main focus:ring-2 focus:ring-primary/20 outline-none" type="text" value="300"/>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-text-muted">Pending Update...</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<button class="p-1 text-emerald-600 hover:bg-emerald-100 rounded transition-colors">
+<span class="material-symbols-outlined font-bold">check</span>
+</button>
+<button class="p-1 text-rose-600 hover:bg-rose-100 rounded transition-colors">
+<span class="material-symbols-outlined font-bold">close</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main">PKG-AUTO-9</span>
+<span class="text-xs text-text-muted">Packaging • Floor C</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-text-main">5,000</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted group-hover:text-primary cursor-pointer">edit</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center text-sm text-text-main">1,600</td>
+<td class="px-6 py-4 text-center text-sm text-text-main">1,700</td>
+<td class="px-6 py-4 text-center text-sm text-text-main">1,700</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-text-main">150,000 units</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1.5 w-32">
+<div class="flex justify-between text-[10px] font-bold text-text-muted">
+<span>98%</span>
+<span class="text-rose-600">CRITICAL</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-rose-500 h-full w-[98%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-text-muted hover:text-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-t border-border-subtle">
+<p class="text-sm text-text-muted font-medium">Showing <span class="text-text-main">1 to 10</span> of <span class="text-text-main">42</span> lines</p>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded border border-border-subtle bg-white hover:bg-slate-50 text-text-muted disabled:opacity-40 disabled:cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="px-3.5 py-1 text-sm font-bold bg-primary text-white rounded border border-primary">1</button>
+<button class="px-3.5 py-1 text-sm font-semibold text-text-main bg-white hover:bg-slate-50 border border-border-subtle rounded transition-colors">2</button>
+<button class="px-3.5 py-1 text-sm font-semibold text-text-main bg-white hover:bg-slate-50 border border-border-subtle rounded transition-colors">3</button>
+<button class="p-1.5 rounded border border-border-subtle bg-white hover:bg-slate-50 text-text-muted transition-colors">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

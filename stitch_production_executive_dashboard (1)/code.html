@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Packaging &amp; Carton Masters - Enterprise Production System</title>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d141c] dark:text-slate-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7edf4] dark:border-slate-800 bg-white dark:bg-slate-900 px-4 lg:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0d141c] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Enterprise ERP</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-[#0d141c] dark:text-slate-300 text-sm font-medium leading-normal" href="#">Production</a>
+<a class="text-[#0d141c] dark:text-slate-300 text-sm font-medium leading-normal" href="#">Inventory</a>
+<a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary" href="#">Master Data</a>
+<a class="text-[#0d141c] dark:text-slate-300 text-sm font-medium leading-normal" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 lg:gap-8 items-center">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#49739c] flex border-none bg-[#e7edf4] dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d141c] dark:text-slate-100 focus:outline-0 focus:ring-0 border-none bg-[#e7edf4] dark:bg-slate-800 focus:border-none h-full placeholder:text-[#49739c] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Quick Search..." value=""/>
+</div>
+</label>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" data-alt="User profile avatar circle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCHOcoWDXrEcj1yzYhmpbS6sC8ldr5xW8Ck5MbQJugqK94-VCju6xgjQmhPtjxpyHS7KuNud-rQKkU-B6_xEDlqj746lSXMegv2ChTivGuUiZ7kvjACGNRWR7IPeGtm0KfNrKPQEdH21K5hMLgoMYUgZKngnxLQCC_aD68GtIWWGjLpFEhoNxMnY6Sra0EKMdtgTSvUeIVW35f6a9u3Q8sTKPz-hiv8F5rqAD3n1CPeTEB_ykixFDAL1SrSyd3yQY1Lmg4WQEePIVk");'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[1200px] w-full px-4 lg:px-10 flex-1">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 py-2">
+<a class="text-[#49739c] dark:text-slate-400 text-sm font-medium leading-normal hover:underline" href="#">Home</a>
+<span class="text-[#49739c] dark:text-slate-400 text-sm font-medium leading-normal">/</span>
+<a class="text-[#49739c] dark:text-slate-400 text-sm font-medium leading-normal hover:underline" href="#">Master Data Management</a>
+<span class="text-[#49739c] dark:text-slate-400 text-sm font-medium leading-normal">/</span>
+<span class="text-[#0d141c] dark:text-white text-sm font-medium leading-normal">Packaging &amp; Carton Masters</span>
+</div>
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-end gap-3 py-6">
+<div class="flex min-w-72 flex-col gap-1">
+<h1 class="text-[#0d141c] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Packaging &amp; Carton Masters</h1>
+<p class="text-[#49739c] dark:text-slate-400 text-base font-normal leading-normal">Define and manage pack configurations and shipping container specifications.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-11 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined mr-2">add</span>
+<span class="truncate">Add New Record</span>
+</button>
+</div>
+</div>
+<!-- ActionsBar & Tabs Integration -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<!-- Tabs -->
+<div class="px-4 border-b border-[#cedbe8] dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/50">
+<div class="flex gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Pack Sizes</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#49739c] dark:text-slate-400 pb-[13px] pt-4 hover:text-primary transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Carton Types</p>
+</a>
+</div>
+<!-- Actions Inline with Tabs -->
+<div class="flex gap-2 py-2">
+<button class="flex flex-col items-center justify-center gap-1 rounded-lg hover:bg-[#e7edf4] dark:hover:bg-slate-800 p-2 text-[#0d141c] dark:text-slate-200 transition-all w-16 group">
+<span class="material-symbols-outlined text-xl group-hover:scale-110">upload</span>
+<p class="text-[11px] font-bold uppercase tracking-wider">Import</p>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 rounded-lg hover:bg-[#e7edf4] dark:hover:bg-slate-800 p-2 text-[#0d141c] dark:text-slate-200 transition-all w-16 group">
+<span class="material-symbols-outlined text-xl group-hover:scale-110">download</span>
+<p class="text-[11px] font-bold uppercase tracking-wider">Export</p>
+</button>
+<div class="w-px bg-slate-200 dark:bg-slate-800 mx-1 my-2"></div>
+<button class="flex flex-col items-center justify-center gap-1 rounded-lg hover:bg-[#e7edf4] dark:hover:bg-slate-800 p-2 text-[#0d141c] dark:text-slate-200 transition-all w-16 group">
+<span class="material-symbols-outlined text-xl group-hover:scale-110">filter_alt</span>
+<p class="text-[11px] font-bold uppercase tracking-wider">Filter</p>
+</button>
+</div>
+</div>
+<!-- Data Grid Content (Simulated for Pack Sizes) -->
+<div class="p-0 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-[#49739c] dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<th class="px-6 py-4 border-b dark:border-slate-800">Pack Name</th>
+<th class="px-6 py-4 border-b dark:border-slate-800">Default Qty</th>
+<th class="px-6 py-4 border-b dark:border-slate-800">Unit of Measure</th>
+<th class="px-6 py-4 border-b dark:border-slate-800">Dimensions (L/W/H)</th>
+<th class="px-6 py-4 border-b dark:border-slate-800">Status</th>
+<th class="px-6 py-4 border-b dark:border-slate-800 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-[#0d141c] dark:text-white">Retail Small Case</td>
+<td class="px-6 py-4 text-sm">12.00</td>
+<td class="px-6 py-4 text-sm">Pcs</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-500 dark:text-slate-400">20x15x10 cm</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-[11px] font-bold uppercase tracking-wide">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-[#0d141c] dark:text-white">Bulk Industrial Pack</td>
+<td class="px-6 py-4 text-sm">144.00</td>
+<td class="px-6 py-4 text-sm">Units</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-500 dark:text-slate-400">120x80x60 cm</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-[11px] font-bold uppercase tracking-wide">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-[#0d141c] dark:text-white">E-Comm Poly Bag</td>
+<td class="px-6 py-4 text-sm">1.00</td>
+<td class="px-6 py-4 text-sm">Pcs</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-500 dark:text-slate-400">30x40x5 cm</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wide">Inactive</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-semibold text-[#0d141c] dark:text-white">Sample Bundle</td>
+<td class="px-6 py-4 text-sm">5.00</td>
+<td class="px-6 py-4 text-sm">Pcs</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-500 dark:text-slate-400">10x10x10 cm</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-[11px] font-bold uppercase tracking-wide">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors p-1"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer / Pagination -->
+<div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
+<p class="text-xs text-[#49739c] dark:text-slate-400">Showing <span class="font-bold text-[#0d141c] dark:text-white">1-4</span> of <span class="font-bold text-[#0d141c] dark:text-white">24</span> records</p>
+<div class="flex gap-2">
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-primary text-white rounded-lg text-xs font-bold">1</button>
+<button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold hover:bg-white dark:hover:bg-slate-800">2</button>
+<button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold hover:bg-white dark:hover:bg-slate-800">3</button>
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Summary Stats (Lower Section) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="p-3 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl">
+<span class="material-symbols-outlined text-3xl">inventory_2</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-[#49739c] dark:text-slate-400">Total Pack Sizes</p>
+<p class="text-2xl font-black text-[#0d141c] dark:text-white">24</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="p-3 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl">
+<span class="material-symbols-outlined text-3xl">box</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-[#49739c] dark:text-slate-400">Carton Types</p>
+<p class="text-2xl font-black text-[#0d141c] dark:text-white">12</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+<div class="p-3 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded-xl">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-[#49739c] dark:text-slate-400">Active Records</p>
+<p class="text-2xl font-black text-[#0d141c] dark:text-white">32</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Note -->
+<footer class="py-6 px-10 border-t border-slate-200 dark:border-slate-800 text-center">
+<p class="text-xs text-slate-400">© 2024 Enterprise Production Management System. Master Data Management Module v2.4.1</p>
+</footer>
+</div>
+</div>
+</body></html>

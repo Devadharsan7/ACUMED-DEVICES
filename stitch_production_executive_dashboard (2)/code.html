@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Master Directory</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1173d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined text-2xl">factory</span>
+</div>
+<h2 class="text-lg font-bold tracking-tight">Master Data Management</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-slate-900 dark:text-white border-b-2 border-primary py-5" href="#">Employees</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Production</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Inventory</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Search employee..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg">person_add</span>
+                    Add Employee
+                </button>
+<div class="w-8 h-8 rounded-full bg-slate-200 border border-slate-300 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar of a production manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB54S6jETV5DuIuyb_G8pAf2ehAwgtFRrfhT59wpQnqIEZyMtdzhI1mKO38XCyEh2FOwMwIi1IKjd2Q5l_dTg1SnmJ5mX1Yk6rQksWfH42-LP5xirLzIUBRazZt30LZtcjCx_umSF0UG_UOeVwrm2mycw9Scu7wXIvbxkVPIa0kkpCjbqxJ3UdoTK-fdsty-nxOBVQrpNTXyT1IPc7EbMbUxPcrZNs1HgWpDen4ObJaHHItYLAywDqcW7Rg1rZ0O2rIqcDZ3C8KW2E"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-6 py-6">
+<!-- Breadcrumbs & Stats -->
+<div class="mb-6">
+<div class="flex flex-wrap gap-2 text-sm font-medium mb-4">
+<a class="text-slate-500 hover:text-primary" href="#">Master Data Management</a>
+<span class="text-slate-400">/</span>
+<span class="text-slate-900 dark:text-slate-100">Employee Master Directory</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-wider mb-1">Total Workforce</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold">1,284</p>
+<span class="text-emerald-600 text-sm font-medium flex items-center bg-emerald-50 px-2 py-0.5 rounded">+12%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-wider mb-1">Current On-Clock</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold">842</p>
+<span class="text-emerald-600 text-sm font-medium flex items-center bg-emerald-50 px-2 py-0.5 rounded">+5%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-wider mb-1">Active Shifts</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold">3</p>
+<span class="text-slate-400 text-sm font-medium bg-slate-100 px-2 py-0.5 rounded">Stable</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-wider mb-1">Utilization Rate</p>
+<div class="flex items-end justify-between">
+<p class="text-2xl font-bold">94.2%</p>
+<span class="text-amber-600 text-sm font-medium flex items-center bg-amber-50 px-2 py-0.5 rounded">-1.2%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-6">
+<!-- Sidebar Filters -->
+<aside class="w-64 flex-shrink-0 hidden lg:block">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden sticky top-24">
+<div class="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+<h3 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">filter_alt</span>
+                            Advanced Filters
+                        </h3>
+</div>
+<div class="p-4 space-y-6">
+<!-- Departments -->
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Department</p>
+<div class="space-y-1">
+<button class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-primary/10 text-primary font-semibold text-sm">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">groups</span> All Depts</span>
+<span class="text-[10px] bg-primary text-white px-1.5 py-0.5 rounded-full">1.2k</span>
+</button>
+<button class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm transition-colors">
+<span class="material-symbols-outlined text-lg">precision_manufacturing</span> Assembly
+                                </button>
+<button class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm transition-colors">
+<span class="material-symbols-outlined text-lg">local_shipping</span> Logistics
+                                </button>
+<button class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm transition-colors">
+<span class="material-symbols-outlined text-lg">verified_user</span> Quality Control
+                                </button>
+<button class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm transition-colors">
+<span class="material-symbols-outlined text-lg">corporate_fare</span> Administration
+                                </button>
+</div>
+</div>
+<!-- Shifts -->
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Shift Assignment</p>
+<div class="grid grid-cols-1 gap-2">
+<label class="flex items-center gap-3 p-2 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer hover:border-primary transition-colors">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm font-medium">Shift A (Morning)</span>
+</label>
+<label class="flex items-center gap-3 p-2 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer hover:border-primary transition-colors">
+<input class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm font-medium">Shift B (Afternoon)</span>
+</label>
+<label class="flex items-center gap-3 p-2 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer hover:border-primary transition-colors">
+<input class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-sm font-medium">Shift C (Night)</span>
+</label>
+</div>
+</div>
+<button class="w-full py-2 border border-slate-200 dark:border-slate-800 text-slate-500 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">
+                            Reset All Filters
+                        </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+<!-- Directory Header -->
+<div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900 rounded-t-xl">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold">Employee Directory</h2>
+<div class="h-4 w-px bg-slate-200 mx-2"></div>
+<span class="text-slate-500 text-sm font-medium">Displaying 1-12 of 1,284 employees</span>
+</div>
+<div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+<button class="p-1.5 rounded-md bg-white dark:bg-slate-700 shadow-sm text-primary">
+<span class="material-symbols-outlined text-lg">list</span>
+</button>
+<button class="p-1.5 rounded-md text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined text-lg">grid_view</span>
+</button>
+</div>
+</div>
+<!-- List Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Employee</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">ID</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Role</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Department</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Shift</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture of James Anderson" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-8fAcML0Cr9M3R0V2mDjSxxj5W6IPTKj_bbgtEh91pnQjM5sHId_SS0VognIFm1fUniVhGUCfdff0mZBDi8suF0OKX5nyoqiBdAmVwDsn60BOSeGmGglsd_6meciKY3tiDtFm8VOghlBwvJD-aEfH39pYGJGa2TX0euidOm2qtwWCM-yDFNIFarmNzD9TSDGFC0mCOxCZMgcs8guhuzTC3gReGrMwsTRWrsvvNrzsKz7jaBefp0aF5UDQeVjBWOzW9HzdWrn7_o"/>
+</div>
+<div>
+<p class="font-bold text-sm">James Anderson</p>
+<p class="text-xs text-slate-500">j.anderson@industrial.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">EMP-1024</code>
+</td>
+<td class="px-6 py-4 text-sm">Senior Line Supervisor</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 rounded">Assembly</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="text-sm">Shift A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> On Duty
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture of Sarah Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYU2jje7TwBe0CoidkeU-1ZkhzysPxzbuOunCSsVv_726puEnYdd6h6e_-F0-obEJ5iPpdH_BJvPuc_Hvy_AobIabRbUWyCRM4m6c8U0JZoQNADMKkkRH4an54BZDxblVdrpWiavc4wd_7FKY4HvoMKRHPYzqJguMtR1bbsKx5NrhFJ4XaZvuoodO3cftapcfUoSFPtYDhKFgTvD-cAHsL0HPL-GRgELap05d_BAgBc7ZNxsQGwp7HMaRCWRANEbgabNAbbfcG-wY"/>
+</div>
+<div>
+<p class="font-bold text-sm">Sarah Chen</p>
+<p class="text-xs text-slate-500">s.chen@industrial.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">EMP-1052</code>
+</td>
+<td class="px-6 py-4 text-sm">Quality Specialist</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 rounded">Quality Control</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-blue-400"></span>
+<span class="text-sm">Shift B</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Off Duty
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture of Michael Torres" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkf59TsoLaUzn3XLeqDYLEdY0icRYVH4s8qw9uITssb5C8Ggi05B49DV8CM60z9x8FZtahiO-uYWbmmTKmx5Rhm0Qy_HnU0KksfuQutpu4Ovfsd972KND8t9PIElsMeWQWb7oxzMNmVfzkrEZPWo5iPC14fRd4Sli71i9oZZi-C6RPIRHN6vJaVMgBTVbwxXMWgdDIrVPkHUfkiaSO1nrEau5r6NAa9rgLXcM9iwEYVX-mXUFybBMCD4V9sFTwrdVMUuCjQF426jg"/>
+</div>
+<div>
+<p class="font-bold text-sm">Michael Torres</p>
+<p class="text-xs text-slate-500">m.torres@industrial.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">EMP-0988</code>
+</td>
+<td class="px-6 py-4 text-sm">Logistics Coordinator</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 rounded">Logistics</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+<span class="text-sm">Shift C</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> On Duty
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture of Emily Wright" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6zdWzDGaE8yO6PXsU9-jmDMh-gAXqc3VpFLgQTRIazuBnbV-rUHSkR_CZwNssjRYNT1vN8Vihlv2khqZugSiOTmB0YcfIDmpMc6nXliR86n6bBe4fGW-ex9_ufsfaHNnQfxzG_XNm4fTFAr1t1MehuDyuco-YKK67hwskhelIzHZtbOqUOvDRcdqIINIFaFVK9AC95fx56oo41QyIb225yjF3E-8qbiNJYta-qYiegFldrn7qgA89yGxs3663_QUDiN2zQxC39VM"/>
+</div>
+<div>
+<p class="font-bold text-sm">Emily Wright</p>
+<p class="text-xs text-slate-500">e.wright@industrial.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">EMP-1104</code>
+</td>
+<td class="px-6 py-4 text-sm">Lead Assembler</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 rounded">Assembly</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="text-sm">Shift A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> On Break
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Employee profile picture of Robert Vance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU6Ebfvs8Q7gUL-mapV_-cmX7xaZiAJ399WzW7aC-vNoeLUvqwrNVJ7WuXwimDUxmZNyY-FDK2UoUvU3-KIoJ5lH85VNme0uwOpzww9gmy4p9rwC56SWPt3DL9wUWsfQLr9TXY8tOettA8XO-NG_q_rmfI-BvqouEKDMu7uWgYz5gOzbYohsmWgeIMs8df6oZcN6YZQazRvl64xZQy1Vi3Hzw2IA-J_me6Fc2lG9lor7FuGvLEZiqPfJRctsoBdGSK_8kUQ0jw7lQ"/>
+</div>
+<div>
+<p class="font-bold text-sm">Robert Vance</p>
+<p class="text-xs text-slate-500">r.vance@industrial.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<code class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">EMP-1115</code>
+</td>
+<td class="px-6 py-4 text-sm">Site Administrator</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium px-2 py-1 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 rounded">Administration</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="text-sm">Shift A</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 py-1 px-2 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> On Duty
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<label class="text-xs text-slate-500 font-medium">Rows per page:</label>
+<select class="bg-slate-100 dark:bg-slate-800 border-none rounded text-xs py-1 focus:ring-primary">
+<option>10</option>
+<option selected="">25</option>
+<option>50</option>
+</select>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+<span class="material-symbols-outlined">first_page</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-1 px-4">
+<button class="w-8 h-8 rounded-lg bg-primary text-white font-bold text-sm">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-sm">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-sm">3</button>
+<span class="w-8 h-8 flex items-center justify-center">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-sm">52</button>
+</div>
+<button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+<span class="material-symbols-outlined">last_page</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Copyright -->
+<footer class="max-w-[1440px] mx-auto px-6 py-12 border-t border-slate-200 dark:border-slate-800 mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2 text-slate-400 text-sm">
+<span class="material-symbols-outlined text-lg">copyright</span>
+                2024 Industrial Dynamics ERP System. All rights reserved.
+            </div>
+<div class="flex gap-6">
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Support Portal</a>
+</div>
+</div>
+</footer>
+</body></html>

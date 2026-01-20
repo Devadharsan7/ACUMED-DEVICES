@@ -1,0 +1,20 @@
+{
+    "name": "inventory-management-system",
+    "version": "1.0.0",
+    "description": "Inventory Management System with Master and Transaction modules",
+    "main": "index.html",
+    "scripts": {
+        "dev": "npx live-server --port=3000 --open=user_dashboard.html",
+        "start": "npx live-server --port=3000 --open=user_dashboard.html"
+    },
+    "keywords": [
+        "inventory",
+        "management",
+        "dashboard"
+    ],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "live-server": "^1.2.2"
+    }
+}

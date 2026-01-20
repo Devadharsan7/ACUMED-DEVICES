@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Material Master - Inventory Management System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1e40af",
+                        "primary-dark": "#1e3a8a",
+                        "primary-light": "#eff6ff",
+                        "secondary": "#7c3aed",
+                        "accent": "#0891b2",
+                        "success": "#059669",
+                        "warning": "#d97706",
+                        "danger": "#dc2626",
+                        "background-main": "#f8fafc",
+                        "surface": "#ffffff",
+                        "border-subtle": "#e2e8f0",
+                        "text-main": "#1e293b",
+                        "text-muted": "#64748b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { 
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        .sidebar-link {
+            transition: all 0.2s ease;
+        }
+        .sidebar-link:hover {
+            background: rgba(30, 64, 175, 0.08);
+            padding-left: 1.25rem;
+        }
+        .sidebar-link.active {
+            background: linear-gradient(90deg, rgba(30, 64, 175, 0.15) 0%, rgba(30, 64, 175, 0.05) 100%);
+            border-left: 3px solid #1e40af;
+            padding-left: 1.125rem;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal {
+            display: none;
+        }
+        .modal.active {
+            display: flex;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-72 glass-effect border-r border-border-subtle flex flex-col shadow-xl">
+            <div class="p-6 border-b border-border-subtle">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="size-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                        <span class="material-symbols-outlined text-white text-2xl">inventory_2</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-text-main">Inventory System</h1>
+                        <p class="text-xs text-text-muted">Management Portal</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto custom-scrollbar p-4">
+                <div class="space-y-6">
+                    <div>
+                        <a href="user_dashboard.html"
+                            class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold text-text-main">
+                            <span class="material-symbols-outlined text-xl">dashboard</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </div>
+
+                    <div>
+                        <h3 class="px-4 text-xs font-bold uppercase tracking-wider text-text-muted mb-2">Master Data
+                        </h3>
+                        <div class="space-y-1">
+                            <a href="product_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">category</span>
+                                <span>Product Master</span>
+                            </a>
+                            <a href="material_master.html"
+                                class="sidebar-link active flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-primary">
+                                <span class="material-symbols-outlined text-lg">widgets</span>
+                                <span>Material Master</span>
+                            </a>
+                            <a href="production_capacity_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">precision_manufacturing</span>
+                                <span>Production Capacity</span>
+                            </a>
+                            <a href="pack_size_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">straighten</span>
+                                <span>Pack Size Master</span>
+                            </a>
+                            <a href="carton_type_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">inventory</span>
+                                <span>Carton Type Master</span>
+                            </a>
+                            <a href="carton_capacity_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">view_in_ar</span>
+                                <span>Carton Capacity</span>
+                            </a>
+                            <a href="product_bom.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">account_tree</span>
+                                <span>Product BOM</span>
+                            </a>
+                            <a href="packing_bom.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">package_2</span>
+                                <span>Packing BOM</span>
+                            </a>
+                            <a href="collection_bin_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">delete</span>
+                                <span>Collection Bin Master</span>
+                            </a>
+                            <a href="product_status_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">verified</span>
+                                <span>Product Status</span>
+                            </a>
+                            <a href="material_status_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">check_circle</span>
+                                <span>Material Status</span>
+                            </a>
+                            <a href="employee_master.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">badge</span>
+                                <span>Employee Master</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="px-4 text-xs font-bold uppercase tracking-wider text-text-muted mb-2">Transactions
+                        </h3>
+                        <div class="space-y-1">
+                            <a href="monthly_production_target.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">calendar_month</span>
+                                <span>Monthly Production Target</span>
+                            </a>
+                            <a href="production_update.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">update</span>
+                                <span>Production Update</span>
+                            </a>
+                            <a href="production_rejected_update.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">cancel</span>
+                                <span>Production Rejected</span>
+                            </a>
+                            <a href="daily_production_record.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">today</span>
+                                <span>Daily Production Record</span>
+                            </a>
+                            <a href="product_movement.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">local_shipping</span>
+                                <span>Product Movement</span>
+                            </a>
+                            <a href="material_movement.html"
+                                class="sidebar-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-main">
+                                <span class="material-symbols-outlined text-lg">swap_horiz</span>
+                                <span>Material Movement</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="p-4 border-t border-border-subtle">
+                <div
+                    class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
+                    <div
+                        class="size-10 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center text-white font-bold">
+                        JD
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-text-main truncate">John Doe</p>
+                        <p class="text-xs text-text-muted truncate">Administrator</p>
+                    </div>
+                    <span class="material-symbols-outlined text-text-muted text-xl">more_vert</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="glass-effect border-b border-border-subtle px-8 py-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <a href="user_dashboard.html" class="text-text-muted hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined">arrow_back</span>
+                            </a>
+                            <h2 class="text-2xl font-bold text-text-main">Material Master</h2>
+                        </div>
+                        <p class="text-sm text-text-muted">Manage raw materials and components database</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="openAddModal()"
+                            class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-primary-dark text-white rounded-lg text-sm font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                            <span class="material-symbols-outlined text-xl">add</span>
+                            <span>Add New Material</span>
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2.5 bg-white border border-border-subtle text-text-main rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-xl">upload_file</span>
+                            <span>Import</span>
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2.5 bg-white border border-border-subtle text-text-main rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-xl">download</span>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto custom-scrollbar bg-background-main p-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-xl p-5 border border-border-subtle shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="size-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-2xl">widgets</span>
+                            </div>
+                            <div>
+                                <p class="text-text-muted text-xs font-semibold uppercase">Total Materials</p>
+                                <p class="text-2xl font-bold text-text-main">3,567</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 border border-border-subtle shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="size-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-2xl">inventory_2</span>
+                            </div>
+                            <div>
+                                <p class="text-text-muted text-xs font-semibold uppercase">In Stock</p>
+                                <p class="text-2xl font-bold text-text-main">2,890</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 border border-border-subtle shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="size-12 bg-gradient-to-br from-amber-500 to-amber-600 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-2xl">warning</span>
+                            </div>
+                            <div>
+                                <p class="text-text-muted text-xs font-semibold uppercase">Low Stock</p>
+                                <p class="text-2xl font-bold text-text-main">234</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 border border-border-subtle shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="size-12 bg-gradient-to-br from-rose-500 to-rose-600 rounded-lg flex items-center justify-center">
+                                <span class="material-symbols-outlined text-white text-2xl">cancel</span>
+                            </div>
+                            <div>
+                                <p class="text-text-muted text-xs font-semibold uppercase">Out of Stock</p>
+                                <p class="text-2xl font-bold text-text-main">443</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 border border-border-subtle shadow-sm mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-text-main mb-2">Search Materials</label>
+                            <div class="relative">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted">search</span>
+                                <input type="text" placeholder="Search by code, name, or type..."
+                                    class="w-full pl-10 pr-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Material Type</label>
+                            <select
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm">
+                                <option>All Types</option>
+                                <option>Raw Material</option>
+                                <option>Component</option>
+                                <option>Consumable</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Stock Status</label>
+                            <select
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm">
+                                <option>All Status</option>
+                                <option>In Stock</option>
+                                <option>Low Stock</option>
+                                <option>Out of Stock</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-border-subtle shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto custom-scrollbar">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-border-subtle">
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <input type="checkbox"
+                                            class="rounded border-border-subtle text-primary focus:ring-primary">
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">MATERIAL<br>ID</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">MATERIAL<br>NAME</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">SHORT<br>NAME</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">MATERIAL<br>TYPE</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">UOM</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">MIN<br>STOCK<br>QTY</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">RE-<br>ORDER<br>QTY</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">SAFETY<br>STOCK<br>QTY</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">MIN<br>ORDER<br>QTY</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">LEAD<br>TIME<br>DAYS<br>MIN</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">LEAD<br>TIME<br>DAYS<br>MAX</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">ACTIVE</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">KGS<br>PER<br>ROLL</div>
+                                    </th>
+                                    <th
+                                        class="px-4 py-4 text-right text-xs font-bold uppercase tracking-wider text-text-muted">
+                                        <div class="leading-tight">ACTIONS</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border-subtle">
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <input type="checkbox"
+                                            class="rounded border-border-subtle text-primary focus:ring-primary">
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm font-semibold text-primary">MAT-001</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="size-10 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-purple-600">widgets</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-text-main">Cotton Fabric - White
+                                                </p>
+                                                <p class="text-xs text-text-muted">Grade: Premium</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-main">Raw Material</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-main">METER</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm font-semibold text-text-main">$5.50</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-main">12,500</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            In Stock
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <button
+                                                class="p-2 text-primary hover:bg-primary-light rounded-lg transition-colors"
+                                                title="Edit">
+                                                <span class="material-symbols-outlined text-xl">edit</span>
+                                            </button>
+                                            <button
+                                                class="p-2 text-text-muted hover:bg-slate-100 rounded-lg transition-colors"
+                                                title="View">
+                                                <span class="material-symbols-outlined text-xl">visibility</span>
+                                            </button>
+                                            <button onclick="confirmDelete('MAT-001', 'Cotton Fabric - White')"
+                                                class="p-2 text-danger hover:bg-red-50 rounded-lg transition-colors"
+                                                title="Delete">
+                                                <span class="material-symbols-outlined text-xl">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <input type="checkbox"
+                                            class="rounded border-border-subtle text-primary focus:ring-primary">
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm font-semibold text-primary">MAT-002</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="size-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center">
+                                                <span
+                                                    class="material-symbols-outlined text-blue-600">construction</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-text-main">Metal Buttons - Silver
+                                                </p>
+                                                <p class="text-xs text-text-muted">Size: 15mm</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-main">Component</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-main">PCS</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm font-semibold text-text-main">$0.15</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-main">45,000</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            In Stock
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <button
+                                                class="p-2 text-primary hover:bg-primary-light rounded-lg transition-colors"
+                                                title="Edit">
+                                                <span class="material-symbols-outlined text-xl">edit</span>
+                                            </button>
+                                            <button
+                                                class="p-2 text-text-muted hover:bg-slate-100 rounded-lg transition-colors"
+                                                title="View">
+                                                <span class="material-symbols-outlined text-xl">visibility</span>
+                                            </button>
+                                            <button onclick="confirmDelete('MAT-002', 'Metal Buttons - Silver')"
+                                                class="p-2 text-danger hover:bg-red-50 rounded-lg transition-colors"
+                                                title="Delete">
+                                                <span class="material-symbols-outlined text-xl">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors bg-amber-50">
+                                    <td class="px-6 py-4">
+                                        <input type="checkbox"
+                                            class="rounded border-border-subtle text-primary focus:ring-primary">
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm font-semibold text-primary">MAT-003</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div
+                                                class="size-10 bg-gradient-to-br from-amber-100 to-amber-200 rounded-lg flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-amber-600">colorize</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-text-main">Thread - Black Polyester
+                                                </p>
+                                                <p class="text-xs text-text-muted">Strength: 40/2</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-main">Consumable</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-main">CONE</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm font-semibold text-text-main">$2.50</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-amber-700 font-semibold">850</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                            Low Stock
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <button
+                                                class="p-2 text-primary hover:bg-primary-light rounded-lg transition-colors"
+                                                title="Edit">
+                                                <span class="material-symbols-outlined text-xl">edit</span>
+                                            </button>
+                                            <button
+                                                class="p-2 text-text-muted hover:bg-slate-100 rounded-lg transition-colors"
+                                                title="View">
+                                                <span class="material-symbols-outlined text-xl">visibility</span>
+                                            </button>
+                                            <button onclick="confirmDelete('MAT-003', 'Thread - Black Polyester')"
+                                                class="p-2 text-danger hover:bg-red-50 rounded-lg transition-colors"
+                                                title="Delete">
+                                                <span class="material-symbols-outlined text-xl">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-t border-border-subtle">
+                        <p class="text-sm text-text-muted">Showing <span class="font-semibold text-text-main">1</span>
+                            to <span class="font-semibold text-text-main">3</span> of <span
+                                class="font-semibold text-text-main">3,567</span> materials</p>
+                        <div class="flex items-center gap-2">
+                            <button
+                                class="px-3 py-2 border border-border-subtle bg-white rounded-lg text-sm font-semibold text-text-muted hover:bg-slate-50 transition-colors disabled:opacity-50"
+                                disabled>
+                                Previous
+                            </button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold">1</button>
+                            <button
+                                class="px-4 py-2 border border-border-subtle bg-white rounded-lg text-sm font-semibold text-text-main hover:bg-slate-50 transition-colors">2</button>
+                            <button
+                                class="px-4 py-2 border border-border-subtle bg-white rounded-lg text-sm font-semibold text-text-main hover:bg-slate-50 transition-colors">3</button>
+                            <button
+                                class="px-3 py-2 border border-border-subtle bg-white rounded-lg text-sm font-semibold text-text-main hover:bg-slate-50 transition-colors">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="addModal" class="modal fixed inset-0 bg-black/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden animate-slide-in">
+            <div
+                class="flex items-center justify-between px-6 py-4 border-b border-border-subtle bg-gradient-to-r from-primary to-primary-dark">
+                <h3 class="text-xl font-bold text-white">Add New Material</h3>
+                <button onclick="closeAddModal()" class="text-white hover:bg-white/20 rounded-lg p-2 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto custom-scrollbar max-h-[calc(90vh-140px)]">
+                <form class="space-y-6">
+                    <!-- Material ID and Material Name -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Material ID <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" placeholder="MAT-001"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Material Name <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" placeholder="Enter material name"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Shortname and Material Type -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Shortname <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" placeholder="Enter shortname"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Material Type <span
+                                    class="text-danger">*</span></label>
+                            <select
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                                <option value="">Select type</option>
+                                <option>Raw Material</option>
+                                <option>Component</option>
+                                <option>Consumable</option>
+                                <option>Packaging Material</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- UOM and Min Stock Qty -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">UOM (Unit of Measure) <span
+                                    class="text-danger">*</span></label>
+                            <select
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                                <option value="">Select unit</option>
+                                <option>PCS</option>
+                                <option>KG</option>
+                                <option>METER</option>
+                                <option>LITER</option>
+                                <option>CONE</option>
+                                <option>ROLL</option>
+                                <option>BOX</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Min Stock Qty <span
+                                    class="text-danger">*</span></label>
+                            <input type="number" placeholder="0" min="0"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Re-order Qty and Safety Stock Qty -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Re-order Qty <span
+                                    class="text-danger">*</span></label>
+                            <input type="number" placeholder="0" min="0"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Safety Stock Qty <span
+                                    class="text-danger">*</span></label>
+                            <input type="number" placeholder="0" min="0"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Min Order Qty and KGs per Roll -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Min Order Qty <span
+                                    class="text-danger">*</span></label>
+                            <input type="number" placeholder="0" min="0"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">KGs per Roll</label>
+                            <input type="number" step="0.01" placeholder="0.00" min="0"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Lead Time Days Min and Max -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Lead Time Days Min <span
+                                    class="text-danger">*</span></label>
+                            <input type="number" placeholder="0" min="0"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Lead Time Days Max <span
+                                    class="text-danger">*</span></label>
+                            <input type="number" placeholder="0" min="0"
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Active Status -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-text-main mb-2">Active Status <span
+                                    class="text-danger">*</span></label>
+                            <select
+                                class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm"
+                                required>
+                                <option value="">Select status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-sm font-semibold text-text-main mb-2">Description</label>
+                        <textarea rows="3" placeholder="Enter material description or additional notes..."
+                            class="w-full px-4 py-2.5 border border-border-subtle rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm resize-none"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-border-subtle bg-slate-50">
+                <button onclick="closeAddModal()"
+                    class="px-5 py-2.5 border border-border-subtle bg-white text-text-main rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+                    Cancel
+                </button>
+                <button
+                    class="px-5 py-2.5 bg-gradient-to-r from-primary to-primary-dark text-white rounded-lg text-sm font-semibold hover:shadow-lg transition-all">
+                    Save Material
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal fixed inset-0 bg-black/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-slide-in">
+            <div
+                class="flex items-center justify-between px-6 py-4 border-b border-border-subtle bg-gradient-to-r from-danger to-rose-600">
+                <h3 class="text-xl font-bold text-white">Confirm Delete</h3>
+                <button onclick="closeDeleteModal()"
+                    class="text-white hover:bg-white/20 rounded-lg p-2 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="size-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-danger text-2xl">warning</span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-text-main mb-2">Delete Material?</h4>
+                        <p class="text-sm text-text-muted mb-1">Are you sure you want to delete this material?</p>
+                        <p class="text-sm font-semibold text-text-main" id="deleteMaterialInfo"></p>
+                        <p class="text-sm text-danger mt-2">This action cannot be undone.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-border-subtle bg-slate-50">
+                <button onclick="closeDeleteModal()"
+                    class="px-5 py-2.5 border border-border-subtle bg-white text-text-main rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+                    Cancel
+                </button>
+                <button onclick="deleteMaterial()"
+                    class="px-5 py-2.5 bg-gradient-to-r from-danger to-rose-600 text-white rounded-lg text-sm font-semibold hover:shadow-lg transition-all">
+                    Delete Material
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add Modal Functions
+        function openAddModal() {
+            document.getElementById('addModal').classList.add('active');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.remove('active');
+        }
+
+        document.getElementById('addModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeAddModal();
+            }
+        });
+
+        // Delete Modal Functions
+        let materialToDelete = { id: '', name: '' };
+
+        function confirmDelete(materialId, materialName) {
+            materialToDelete = { id: materialId, name: materialName };
+            document.getElementById('deleteMaterialInfo').textContent = `${materialId} - ${materialName}`;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            materialToDelete = { id: '', name: '' };
+        }
+
+        function deleteMaterial() {
+            // Find the row with the material ID and remove it
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const materialIdCell = row.querySelector('td:nth-child(2) span');
+                if (materialIdCell && materialIdCell.textContent === materialToDelete.id) {
+                    // Add fade out animation
+                    row.style.transition = 'opacity 0.3s ease';
+                    row.style.opacity = '0';
+
+                    setTimeout(() => {
+                        row.remove();
+
+                        // Show success message (you can customize this)
+                        showSuccessMessage(`Material ${materialToDelete.id} has been deleted successfully.`);
+
+                        // Update the total count if needed
+                        updateMaterialCount();
+                    }, 300);
+                }
+            });
+
+            closeDeleteModal();
+        }
+
+        function showSuccessMessage(message) {
+            // Create a temporary success notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-emerald-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slide-in';
+            notification.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span class="font-semibold">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.transition = 'opacity 0.3s ease';
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function updateMaterialCount() {
+            // Update the showing count at the bottom of the table
+            const totalRows = document.querySelectorAll('tbody tr').length;
+            const showingText = document.querySelector('.text-sm.text-text-muted');
+            if (showingText) {
+                showingText.innerHTML = `Showing <span class="font-semibold text-text-main">1</span> to <span class="font-semibold text-text-main">${totalRows}</span> of <span class="font-semibold text-text-main">3,567</span> materials`;
+            }
+        }
+
+        document.getElementById('deleteModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeDeleteModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

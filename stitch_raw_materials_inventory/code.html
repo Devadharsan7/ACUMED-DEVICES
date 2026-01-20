@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - DUVET Inventory Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen relative flex items-center justify-center overflow-hidden">
+<!-- Background Layer with Image -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover grayscale-[20%] brightness-[0.4]" data-alt="Modern clean manufacturing facility with automated wipe production line" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvMy6RLwT-nJmPckzxVVz1ynsyaJpVuyyHAMTk06--MDRcrxdeKSOZ3micnTgBph3NJgZL9oeCeErrtcDygfXdOl25v9zOd_-SIrRmZlT51hNXMNEJRvT1BN7Rm4aCkKvNaw8PCkw4OQlc1TaISLO_mz-gNEPGlByo-bGLN8vIfVJD6SX0UvCF9DOMLvtJvUTCNNjQ-EqmSvrCuHlpAJydCCQuPBDMbawnvnWnAgADQY3iomHCx4rQMC8ABGW9iZdILPZZ8Q3LL910");'>
+</div>
+</div>
+<!-- Layout Container -->
+<div class="relative z-10 w-full max-w-[1200px] px-4 flex justify-center items-center">
+<!-- Login Card Container -->
+<div class="bg-white dark:bg-slate-900 shadow-2xl rounded-xl overflow-hidden flex flex-col md:flex-row w-full max-w-4xl min-h-[600px]">
+<!-- Left Side: Visual/Branding -->
+<div class="hidden md:flex md:w-1/2 bg-primary relative overflow-hidden flex-col justify-between p-12 text-white">
+<div class="z-10">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-4xl">factory</span>
+<span class="text-2xl font-black tracking-tight">DUVET</span>
+</div>
+<h1 class="text-4xl font-bold leading-tight mb-4">Streamlined Inventory Management</h1>
+<p class="text-white/80 text-lg">Access the central control hub for DUVET wipes production, logistics, and quality assurance.</p>
+</div>
+<div class="z-10 flex items-center gap-3 bg-white/10 p-4 rounded-lg backdrop-blur-sm border border-white/20">
+<span class="material-symbols-outlined">shield</span>
+<span class="text-sm font-medium">Enterprise Grade Security Enabled</span>
+</div>
+<!-- Abstract background pattern for the primary side -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 bg-black/10 rounded-full -ml-40 -mb-40 blur-3xl"></div>
+</div>
+<!-- Right Side: Login Form -->
+<div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+<!-- PageHeading Component Style -->
+<div class="flex flex-col gap-2 mb-8">
+<h2 class="text-[#111418] dark:text-white text-3xl font-black leading-tight tracking-[-0.033em]">Access Inventory Portal</h2>
+<p class="text-[#617589] dark:text-slate-400 text-base font-normal leading-normal">Please enter your credentials to continue</p>
+</div>
+<form class="space-y-4">
+<!-- TextField Component Style -->
+<div class="flex flex-col gap-2">
+<label class="flex flex-col w-full">
+<p class="text-[#111418] dark:text-slate-200 text-sm font-semibold leading-normal pb-1">Username or Employee ID</p>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">person</span>
+<input class="form-input flex w-full rounded-lg text-[#111418] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-800 h-12 placeholder:text-[#617589] pl-10 pr-4 text-base font-normal leading-normal" placeholder="e.g. EMP-98742" type="text"/>
+</div>
+</label>
+</div>
+<!-- Password Field Component Style -->
+<div class="flex flex-col gap-2">
+<label class="flex flex-col w-full">
+<p class="text-[#111418] dark:text-slate-200 text-sm font-semibold leading-normal pb-1">Password</p>
+<div class="flex w-full items-stretch rounded-lg group">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">lock</span>
+<input class="form-input flex w-full rounded-lg rounded-r-none border-r-0 text-[#111418] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-800 h-12 placeholder:text-[#617589] pl-10 pr-4 text-base font-normal leading-normal" placeholder="••••••••" type="password"/>
+</div>
+<div class="text-[#617589] flex border border-[#dbe0e6] dark:border-slate-700 bg-white dark:bg-slate-800 items-center justify-center px-3 rounded-r-lg border-l-0 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Role Selector Sub-feature -->
+<div class="flex flex-col gap-2 pt-2">
+<p class="text-[#111418] dark:text-slate-200 text-sm font-semibold leading-normal pb-1">Operating Environment</p>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 p-2 border-2 border-primary bg-primary/5 text-primary rounded-lg font-medium text-sm" type="button">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span> Production
+                            </button>
+<button class="flex items-center justify-center gap-2 p-2 border border-[#dbe0e6] dark:border-slate-700 text-[#617589] rounded-lg font-medium text-sm hover:bg-slate-50 dark:hover:bg-slate-800" type="button">
+<span class="material-symbols-outlined text-sm">inventory_2</span> Warehouse
+                            </button>
+</div>
+</div>
+<!-- MetaText Component Style -->
+<div class="pt-2 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<input class="rounded border-[#dbe0e6] text-primary focus:ring-primary" id="remember" type="checkbox"/>
+<label class="text-sm text-[#617589]" for="remember">Remember me</label>
+</div>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">Forgot Password?</a>
+</div>
+<!-- Action Button -->
+<div class="pt-6">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2" type="submit">
+<span>Sign In to Portal</span>
+<span class="material-symbols-outlined text-lg">login</span>
+</button>
+</div>
+</form>
+<div class="mt-auto pt-10 text-center">
+<p class="text-[#617589] text-xs font-normal leading-normal">
+                        © 2024 DUVET Manufacturing. Authorized access only.<br/>
+                        Need help? <a class="text-primary underline" href="#">Contact Support</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</body></html>
