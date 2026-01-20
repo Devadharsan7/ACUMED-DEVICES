@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Inventory Management System
 
 ## Project Overview
@@ -65,3 +66,6 @@ All pages include:
 - ✅ Completed
 - ⏳ In Progress
 - ❌ Not Started
+=======
+# ACUMED-DEVICES
+>>>>>>> 292f102a7a4dc326d8841e8074b18f284de48763
